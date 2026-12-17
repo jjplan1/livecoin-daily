@@ -1,0 +1,41 @@
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:__W__px;height:__H__px;background:#0E1526;color:#F2F4F8;
+ font-family:'Noto Sans CJK KR',sans-serif;display:flex;flex-direction:column;
+ padding:__PAD__px 80px 70px;position:relative;overflow:hidden}
+.brand{display:flex;align-items:center;gap:16px;font-size:30px;font-weight:700;color:#9FB0CC}
+.dot{width:22px;height:22px;border-radius:50%;background:#FF4D5E}
+.page{margin-left:auto;font-weight:400;color:#6B7A96}
+h1{font-size:76px;line-height:1.22;font-weight:900;margin-top:56px;letter-spacing:-2px}
+h2{font-size:60px;line-height:1.25;font-weight:900;margin-top:48px;letter-spacing:-1.5px}
+.sub{font-size:34px;color:#AAB6CC;margin-top:24px;line-height:1.5}
+.red{color:#FF4D5E}.blue{color:#4D8DFF}.mint{color:#3DDCB0}
+.box{background:#18223A;border-radius:28px;padding:30px 40px;margin-top:28px}
+.row{display:flex;align-items:center;font-size:38px;padding:13px 0;border-bottom:1px solid #26314C}
+.row:last-child{border-bottom:none}
+.tight .row{font-size:35px;padding:8px 0}
+.tight .box{padding:24px 40px}
+.rk{width:70px;color:#6B7A96;font-weight:700}
+.nm{flex:1;font-weight:700}
+.val{font-weight:900}
+.label{font-size:30px;font-weight:700;color:#9FB0CC;margin-bottom:8px}
+.grid{display:flex;gap:28px;margin-top:40px}
+.grid .box{flex:1;margin-top:0;text-align:center}
+.grid>div{flex:1;text-align:center}
+.big{font-size:120px;font-weight:900;line-height:1.1}
+.wx{font-size:54px;font-weight:900;margin-top:8px}
+.small{font-size:30px;color:#AAB6CC;margin-top:12px}
+.foot{position:absolute;left:80px;right:80px;bottom:56px;font-size:24px;color:#6B7A96;
+ border-top:1px solid #26314C;padding-top:20px;line-height:1.6}
+.cta{margin-top:48px;background:#FF4D5E;color:#fff;border-radius:24px;padding:34px 40px;
+ font-size:40px;font-weight:900;text-align:center}
+.vs{display:flex;font-size:36px;padding:18px 0;border-bottom:1px solid #26314C;align-items:center}
+.vs:last-child{border-bottom:none}
+.vs .c{width:200px;font-weight:900}
+.vs .e{flex:1;text-align:center;font-weight:700}
+.hd{font-size:28px;color:#6B7A96}
+.tip{margin-top:28px;border:2px solid #F5C451;border-radius:24px;padding:24px 32px;font-size:29px;line-height:1.55;color:#E6EAF2}
+.tip b.t{display:block;color:#F5C451;font-size:28px;margin-bottom:6px}
+.cmp{display:flex;gap:24px;margin-top:28px}
+.cmp .box{flex:1;margin-top:0}
+.kv{display:flex;justify-content:space-between;font-size:32px;padding:10px 0;border-bottom:1px solid #26314C}
+.kv:last-child{border-bottom:none}

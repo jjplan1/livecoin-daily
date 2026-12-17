@@ -1,0 +1,81 @@
+name: publish
+
+# Publishes a post folder to Instagram and Threads.
+# - Runs when a posts/*/content.json is pushed to main.
+# - Can also be started by hand (Actions > publish > Run workflow) with a folder name.
+# - The job uses the "approval" environment: while that environment has a required
+#   reviewer, nothing is posted until the reviewer presses "Approve" in GitHub.
+
+on:
+  push:
+    branches: [main]
+    paths: ["posts/*/content.json"]
+  workflow_dispatch:
+    inputs:
+      post_dir:
+        description: "Folder to publish, e.g. posts/2026-12-17-1239"
+        required: true
+      only:
+        description: "instagram, threads, or empty for both"
+        required: false
+        default: ""
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: approval
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Find post folder
+        id: find
+        run: |
+          if [ -n "${{ github.event.inputs.post_dir }}" ]; then
+            dir="${{ github.event.inputs.post_dir }}"
+          else
+            dir=$(git diff --name-only HEAD~1 HEAD -- 'posts/*/content.json' | head -n1 | xargs -r dirname)
+          fi
+          if [ -z "$dir" ] || [ ! -f "$dir/content.json" ]; then
+            echo "No post folder found"; exit 1
+          fi
+          echo "dir=$dir" >> "$GITHUB_OUTPUT"
+          echo "Publishing $dir"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install requests
+
+      - name: Publish
+        env:
+          POST_DIR: ${{ steps.find.outputs.dir }}
+          REPO: ${{ github.repository }}
+          COMMIT_SHA: ${{ github.sha }}
+          ONLY: ${{ github.event.inputs.only }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+        run: python publish/publish.py
+
+      - name: Record result
+        if: always()
+        run: |
+          f="${{ steps.find.outputs.dir }}/published.json"
+          if [ -f "$f" ] && [ -n "$(git status --porcelain -- "$f")" ]; then
+            git config user.name "livecoin-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add "$f"
+            git commit -m "published ${{ steps.find.outputs.dir }}"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
